@@ -74,13 +74,11 @@ export default async function Home() {
         <div>
           <div className="label">Live lesson {i + 1} of {LESSONS.length} · {l.day} · {l.time} · 45 min</div>
           <h2>{l.title}</h2>
-          <h3>Why this topic matters</h3>
-          <p className="why">{l.why}</p>
+          <p className="why">{l.summary}</p>
           <h3>What you&apos;ll learn</h3>
           <ul className="topics">
-            {l.topics.map(([name, text]) => <li key={name}><b>{name}</b>{text}</li>)}
+            {l.topics.map((t) => <li key={t}>{t}</li>)}
           </ul>
-          <a className="btn" href={l.url} target="_blank" rel="noopener">Save my seat on Maven ↗</a>
         </div>
         <div className="art"><Art /></div>
       </div>

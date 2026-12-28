@@ -1,7 +1,7 @@
 export const LINKEDIN = 'https://www.linkedin.com/in/initmahesh/';
 export const BOOK_CALL = 'https://calendly.com/d/dtdk-7jq-xwm/1-1';
 
-// Titles, topics and "why it matters" text are copied from each Maven lesson page.
+// Titles and topics are copied from each Maven lesson page; summaries are shortened from it.
 export const LESSONS = [
   {
     id: 'multi-agents',
@@ -11,12 +11,12 @@ export const LESSONS = [
     nav: '10x with Multi-Agents',
     title: '2027: Claude Mastery and 10x Productivity Using Multi-Agents',
     url: 'https://maven.com/p/5a2cce/2027-claude-mastery-and-10x-productivity-using-multi-agents',
-    why: "Most people use Claude one task at a time. Power users run several Claude agents in parallel, each with a narrow job, and ship a week of work in an afternoon. In this session, we'll build a real multi-agent Claude workflow live: split one task across specialized agents, run them in parallel, and stitch the results together. You'll leave with a reusable workflow for your own work.",
+    summary: "Split one task across parallel Claude agents and stitch the results into a workflow you can reuse, turning a week of work into an afternoon.",
     topics: [
-      ['Split one task across specialized Claude agents', 'Break one real task into sub-tasks each agent can own end to end.'],
-      ['Run Claude agents in parallel on real work', 'Set up and launch multiple agents at once instead of one after another.'],
-      ['Orchestrate multiple Claude agents without the chaos', "Coordinate handoffs, context, and order so agents don't step on each other."],
-      ['Build your own 10x multi-agent workflow with Claude', 'Package the workflow as something you reuse on your own backlog this week.'],
+      'Split one task across specialized Claude agents',
+      'Run Claude agents in parallel on real work',
+      'Orchestrate multiple Claude agents without the chaos',
+      'Build your own 10x multi-agent workflow with Claude',
     ],
   },
   {
@@ -27,12 +27,12 @@ export const LESSONS = [
     nav: 'Certification Path',
     title: '2027: Map Your Learning Path to Claude Certification',
     url: 'https://maven.com/p/7dc97a/2027-map-your-learning-path-to-claude-certification',
-    why: 'Claude certification isn\'t one track. There\'s no single "right" path, and most PMs either guess or never start because they can\'t see the whole map. In this session, we\'ll map the Claude certification paths live: which track fits your role, how to build a 90-day study plan around it, and how to turn the certificate into proof your CV and interviews can use. Leave with your own plan and a weekly routine to follow.',
+    summary: "There's no single path to Claude certification. Pick the track that fits your role, build a 90-day plan and turn the certificate into CV proof.",
     topics: [
-      ['Know the different Claude certification tracks', 'See the certification tracks available and which one fits your current role.'],
-      ['Build a 90-day plan toward certification', 'Turn your chosen track into a 90-day plan with real milestones and checkpoints.'],
-      ['Set a weekly study routine that actually sticks', "Build a weekly routine sized to your schedule, not an ideal week you'll skip."],
-      ['Turn certification into proof for your CV', 'Decide how to present the certification on your CV, LinkedIn, and in interviews.'],
+      'Know the different Claude certification tracks',
+      'Build a 90-day plan toward certification',
+      'Set a weekly study routine that actually sticks',
+      'Turn certification into proof for your CV',
     ],
   },
   {
@@ -43,12 +43,12 @@ export const LESSONS = [
     nav: '100 Students Certified',
     title: '2027: How I Got 100 Students Claude Certified',
     url: 'https://maven.com/p/d02b0d/2027-how-i-got-100-students-claude-certified',
-    why: "Most cohorts lose half their students before certification. 100 finished Claude certified from one cohort, and it wasn't luck: it was a specific structure, a weekly habit, and a feedback loop that caught people before they dropped off. In this session, we'll open up that playbook live: the cohort structure, the weekly rhythm, and where students usually quit and how we kept them in. Leave with a playbook you can run for your own team or cohort.",
+    summary: "Most cohorts lose half their students. See the structure, weekly habit and feedback loop that got 100 students from one cohort Claude certified.",
     topics: [
-      ['See the exact structure behind 100 certifications', 'See the cohort structure, pacing, and milestones that got 100 students certified.'],
-      ['Learn the weekly habits that drove 100 completions', 'Break down the weekly rhythm and feedback loop that kept students moving.'],
-      ['Spot the drop-off points before they lose students', 'Know where cohorts typically lose people, and what catches them before they quit.'],
-      ['Turn this playbook into your own certification plan', 'Adapt the playbook for your own team, cohort, or personal certification goal.'],
+      'See the exact structure behind 100 certifications',
+      'Learn the weekly habits that drove 100 completions',
+      'Spot the drop-off points before they lose students',
+      'Turn this playbook into your own certification plan',
     ],
   },
 ];

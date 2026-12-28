@@ -1,6 +1,5 @@
 'use client';
 import { FormEvent, useState } from 'react';
-import { LESSONS } from '@/lib/content';
 import { ROLES } from '@/lib/validation';
 
 export default function RegisterForm() {
@@ -29,10 +28,7 @@ export default function RegisterForm() {
   if (status === 'done') {
     return (
       <div role="status">
-        <p className="sub"><b>You&apos;re on the list.</b> One more step: confirm your seat for each lesson on Maven to get the Zoom link.</p>
-        {LESSONS.map((l) => (
-          <a key={l.url} className="confirm" href={l.url} target="_blank" rel="noopener">{l.day} · {l.short} ↗</a>
-        ))}
+        <p className="sub"><b>You&apos;re registered.</b> We&apos;ll email you the Zoom link for all 3 sessions.</p>
       </div>
     );
   }
@@ -52,7 +48,7 @@ export default function RegisterForm() {
       <button type="submit" className="btn btn-block" disabled={status === 'sending'}>
         {status === 'sending' ? 'Registering…' : 'Register for free ↗'}
       </button>
-      <p className="note">By registering, you agree to Maven&apos;s Terms and Privacy Policy. The Zoom link is sent on sign-up, not shown on this page.</p>
+      <p className="note">By registering, you agree to Maven&apos;s Terms and Privacy Policy. The Zoom link is emailed to you, not shown on this page.</p>
     </form>
   );
 }
