@@ -48,7 +48,7 @@ export default async function Home() {
   </div>
 </section>
 
-<section className="block tinted">
+<section className="block tinted intro">
   <div className="wrap instructor">
     <div className="photo"><img src="/assets/mahesh.png" alt="Mahesh Yadav" /></div>
     <div>
