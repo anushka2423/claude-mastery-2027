@@ -1,3 +1,4 @@
+import IncludedIcon from '@/components/IncludedIcon';
 import RegisterForm from '@/components/RegisterForm';
 import { AgentArchitecture, CertifiedBadge, LearningPath } from '@/components/Illustrations';
 import { BOOK_CALL, LESSONS, LINKEDIN } from '@/lib/content';
@@ -77,8 +78,16 @@ export default async function Home() {
           <p className="why">{l.summary}</p>
           <h3>What you&apos;ll learn</h3>
           <ul className="topics">
-            {l.topics.map((t) => <li key={t}>{t}</li>)}
+            {l.topics.map(([name, outcome]) => (
+              <li key={name}><div><b>{name}</b><span>{outcome}</span></div></li>
+            ))}
           </ul>
+          <div className="included">
+            <span>Included:</span>
+            <ul>
+              {l.included.map((item) => <li key={item}><IncludedIcon name={item} />{item}</li>)}
+            </ul>
+          </div>
         </div>
         <div className="art"><Art /></div>
       </div>
