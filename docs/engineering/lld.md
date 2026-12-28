@@ -22,7 +22,6 @@ Email is trimmed and lower-cased before saving.
 ## Components
 - `app/page.tsx` (server): page content and count
 - `components/RegisterForm.tsx` (client): form and states
-- `components/ShareButtons.tsx` (client): copy link, LinkedIn, X
 
 ## Edge cases
 Count unavailable or zero: the "Join N students" line is hidden.

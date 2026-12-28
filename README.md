@@ -7,4 +7,3 @@ Next.js 14 + Supabase.
 3. `npm install`, then `npm run dev`.
 
 `npm test` runs the tests. View sign-ups in Supabase under Table Editor > registrations.
-The "Teach on Maven" link in `app/page.tsx` is still a placeholder.

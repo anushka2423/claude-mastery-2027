@@ -1,7 +1,9 @@
 import RegisterForm from '@/components/RegisterForm';
-import ShareButtons from '@/components/ShareButtons';
-import { LESSONS, LINKEDIN } from '@/lib/content';
+import { AgentArchitecture, CertifiedBadge, LearningPath } from '@/components/Illustrations';
+import { BOOK_CALL, LESSONS, LINKEDIN } from '@/lib/content';
 import { getRegistrationCount } from '@/lib/supabase';
+
+const ART = [AgentArchitecture, LearningPath, CertifiedBadge];
 
 export const dynamic = 'force-dynamic';
 
@@ -13,24 +15,20 @@ export default async function Home() {
     <>
 <header className="nav">
   <div className="wrap">
-    <a href="https://agenticaiinstitute.ai/"><img src="/assets/logo-light.png" alt="Agentic AI Institute" /></a>
-    <nav className="nav-links">
-      <a href="https://maven.com/lls/87e612">Courses</a>
-      <a href="#sessions">Free lessons</a>
-      
-      <a href="#" id="teach-link">Teach on Maven</a>
+    <a href="#top"><img src="/assets/logo-light.png" alt="Agentic AI Institute" /></a>
+    <nav className="nav-links" aria-label="Lessons">
+      {LESSONS.map((l) => (
+        <a key={l.id} href={`#${l.id}`} title={l.title}>
+          {l.nav}
+        </a>
+      ))}
     </nav>
-    <a className="login" href="https://maven.com/login">Log In</a>
   </div>
 </header>
 
-<section className="hero">
+<section className="hero" id="top">
   <div className="wrap">
     <div>
-      <div className="brands">
-        <img src="/assets/logo-light.png" alt="Agentic AI Institute" />
-        <span>×</span><b>maven</b>
-      </div>
       <div className="badge">Free series</div>
       <h1>Claude Mastery 2027: <span>A New Year Resolution Series</span></h1>
       <p className="desc">Three live Lightning Lessons to kick off 2027: run Claude multi-agent workflows, map your path to Claude certification, and see exactly how one instructor got 100 students certified.</p>
@@ -68,29 +66,34 @@ export default async function Home() {
   </div>
 </section>
 
-<section className="block" id="sessions">
-  <div className="wrap">
-    <div className="label">Lightning Lessons</div>
-    <h2 className="title">Three live sessions, one week</h2>
-    <div className="sessions">
-      {LESSONS.map((l) => (
-        <a key={l.url} className="session" href={l.url} target="_blank" rel="noopener">
-          <div className="date"><span>{l.day}</span><span>{l.time}</span></div>
-          <h3>{l.title}</h3>
-          <p>{l.text}</p>
-          <span className="go">View lesson ↗</span>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
+{LESSONS.map((l, i) => {
+  const Art = ART[i];
+  return (
+    <section key={l.id} id={l.id} className={`lesson lesson-${i + 1}`}>
+      <div className="wrap">
+        <div>
+          <div className="label">Live lesson {i + 1} of {LESSONS.length} · {l.day} · {l.time} · 45 min</div>
+          <h2>{l.title}</h2>
+          <h3>Why this topic matters</h3>
+          <p className="why">{l.why}</p>
+          <h3>What you&apos;ll learn</h3>
+          <ul className="topics">
+            {l.topics.map(([name, text]) => <li key={name}><b>{name}</b>{text}</li>)}
+          </ul>
+          <a className="btn" href={l.url} target="_blank" rel="noopener">Save my seat on Maven ↗</a>
+        </div>
+        <div className="art"><Art /></div>
+      </div>
+    </section>
+  );
+})}
 
-<section className="wrap" style={{ paddingBottom: 48 }}>
+<section className="wrap" style={{ paddingTop: 48, paddingBottom: 48 }}>
   <div className="enroll">
     <h2>Enroll for free</h2>
     <ul>
       <li>3 live sessions with Q&amp;A</li>
-      <li>~3 hours of tactical sessions</li>
+      <li>45 minutes per session</li>
       <li>Recordings available after</li>
     </ul>
     <a className="btn" href="#register">Register for series <span aria-hidden="true">↗</span></a>
@@ -99,23 +102,11 @@ export default async function Home() {
   </div>
 </section>
 
-<section className="share wrap">
-  <b>Invite your network</b>
-  <ShareButtons />
-</section>
-
 <footer>
   <div className="wrap">
-    <div className="news">
-      <h3>Be the first to know what's new on Maven</h3>
-      <p>Terms · Privacy · support@maven.com</p>
-    </div>
-    <div className="cols">
-      <div><h4>Learn</h4><a href="https://maven.com/lls/87e612">Courses</a><a href="#sessions">Free lessons</a><a>Categories</a></div>
-      <div><h4>Teach</h4><a>Become an instructor</a><a>Maven for Business</a></div>
-      <div><h4>Maven</h4><a>About</a><a>Careers</a><a>Support</a></div>
-    </div>
-    <div className="copy">© 2027 Maven Learning, Inc. · Hosted in partnership with Agentic AI Institute</div>
+    <img src="/assets/logo-light.png" alt="Agentic AI Institute" />
+    <p>Claude Mastery 2027 · Independent, not affiliated with Anthropic</p>
+    <a href={BOOK_CALL} target="_blank" rel="noopener noreferrer">Book a 1-on-1 Call</a>
   </div>
 </footer>
     </>
