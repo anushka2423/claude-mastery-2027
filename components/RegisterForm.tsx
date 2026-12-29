@@ -1,5 +1,6 @@
 'use client';
 import { FormEvent, useState } from 'react';
+import Arrow from '@/components/Arrow';
 import { ROLES } from '@/lib/validation';
 
 export default function RegisterForm() {
@@ -27,7 +28,7 @@ export default function RegisterForm() {
 
   if (status === 'done') {
     return (
-      <div role="status">
+      <div className="registered" role="status">
         <p className="sub"><b>You&apos;re registered.</b> We&apos;ll email you the Zoom link for all 3 sessions.</p>
       </div>
     );
@@ -45,8 +46,8 @@ export default function RegisterForm() {
       </select>
       <input className="hp" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {error && <p className="error" role="alert">{error}</p>}
-      <button type="submit" className="btn btn-block" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Registering…' : 'Register for free ↗'}
+      <button type="submit" className="btn btn-navy btn-block" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Registering…' : 'Register for free'} <Arrow />
       </button>
       <p className="note">By registering, you agree to Maven&apos;s Terms and Privacy Policy. The Zoom link is emailed to you, not shown on this page.</p>
     </form>
