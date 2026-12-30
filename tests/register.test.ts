@@ -3,8 +3,12 @@ import { allow } from '@/lib/rate-limit';
 import { parseRegistration } from '@/lib/validation';
 
 const insert = vi.fn();
+const eq = vi.fn();
+const update = vi.fn(() => ({ eq }));
+const sendConfirmation = vi.fn();
 let configured = true;
-vi.mock('@/lib/supabase', () => ({ getSupabase: () => (configured ? { from: () => ({ insert }) } : null) }));
+vi.mock('@/lib/supabase', () => ({ getSupabase: () => (configured ? { from: () => ({ insert, update }) } : null) }));
+vi.mock('@/lib/confirmation', () => ({ sendConfirmation }));
 const { POST } = await import('@/app/api/register/route');
 
 const good = { fullName: ' Ada ', email: 'Ada@Example.com ', role: 'Other' };
@@ -15,7 +19,13 @@ const send = (body: unknown, ip = `10.0.0.${n++}`) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   }));
 
-beforeEach(() => { configured = true; insert.mockReset().mockResolvedValue({ error: null }); });
+beforeEach(() => {
+  configured = true;
+  insert.mockReset().mockResolvedValue({ error: null });
+  eq.mockReset().mockResolvedValue({ error: null });
+  update.mockClear();
+  sendConfirmation.mockReset().mockResolvedValue(true);
+});
 
 describe('parseRegistration', () => {
   it('trims and lower-cases', () => {
@@ -61,5 +71,22 @@ describe('POST /api/register', () => {
   it('returns 503 without configuration', async () => {
     configured = false;
     expect((await send(good)).status).toBe(503);
+  });
+  it('emails a new sign-up and records it', async () => {
+    await send(good);
+    expect(sendConfirmation).toHaveBeenCalledWith('ada@example.com');
+    expect(update).toHaveBeenCalledWith({ invited_at: expect.any(String) });
+    expect(eq).toHaveBeenCalledWith('email', 'ada@example.com');
+  });
+  it('keeps the registration when the email fails, without recording an invite', async () => {
+    sendConfirmation.mockResolvedValue(false);
+    expect((await send(good)).status).toBe(200);
+    expect(sendConfirmation).toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
+  });
+  it.each(['23505', 'XX000'])('sends no email when the insert fails with %s', async (code) => {
+    insert.mockResolvedValue({ error: { code } });
+    await send(good);
+    expect(sendConfirmation).not.toHaveBeenCalled();
   });
 });

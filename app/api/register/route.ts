@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
+import { sendConfirmation } from '@/lib/confirmation';
 import { allow } from '@/lib/rate-limit';
 import { getSupabase } from '@/lib/supabase';
 import { parseRegistration } from '@/lib/validation';
+
+export const maxDuration = 30; // the confirmation email can take up to 20 s
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
@@ -24,6 +27,14 @@ export async function POST(req: Request) {
   if (error && error.code !== '23505') {
     console.error('registration insert failed', error.code);
     return fail('Something went wrong. Please try again.', 500);
+  }
+  // New sign-ups only. A failed email leaves invited_at empty and never fails the registration.
+  if (!error && (await sendConfirmation(parsed.data.email))) {
+    const { error: markError } = await db
+      .from('registrations')
+      .update({ invited_at: new Date().toISOString() })
+      .eq('email', parsed.data.email);
+    if (markError) console.error('invited_at update failed', markError.code);
   }
   return NextResponse.json({ ok: true });
 }
