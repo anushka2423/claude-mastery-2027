@@ -4,7 +4,7 @@
 Fill name, email, role -> submit -> button shows "Registering..." -> success panel, or inline error with the typed values kept.
 
 ## Data
-`registrations(id, full_name, email unique, role, created_at)`. See docs/specs/supabase-schema.sql.
+`registrations(id, full_name, email unique, role, created_at, invited_at)`. See docs/specs/supabase-schema.sql.
 
 ## API: POST /api/register
 Body `{ fullName, email, role, company? }` (`company` is the honeypot).
@@ -18,6 +18,7 @@ Body `{ fullName, email, role, company? }` (`company` is the honeypot).
 | database error | 500, generic message |
 
 Email is trimmed and lower-cased before saving.
+A new registration also triggers the confirmation email. It never changes the response. See docs/specs/confirmation-email.md.
 
 ## Components
 - `app/page.tsx` (server): page content and count
