@@ -10,6 +10,7 @@ export const LESSONS = [
     short: 'Multi-agent workflows',
     nav: '10x with Multi-Agents',
     title: '2027: Claude Mastery and 10x Productivity Using Multi-Agents',
+    accent: 'Multi-Agents', // last words of the title, shown in blue
     url: 'https://maven.com/p/5a2cce/2027-claude-mastery-and-10x-productivity-using-multi-agents',
     summary: "Split one task across parallel Claude agents and stitch the results into a workflow you can reuse, turning a week of work into an afternoon.",
     included: ['Productivity Skills', 'Labs'],
@@ -27,6 +28,7 @@ export const LESSONS = [
     short: 'Certification learning path',
     nav: 'Certification Path',
     title: '2027: Map Your Learning Path to Claude Certification',
+    accent: 'Claude Certification', // last words of the title, shown in blue
     url: 'https://maven.com/p/7dc97a/2027-map-your-learning-path-to-claude-certification',
     summary: "There's no single path to Claude certification. Pick the track that fits your role, build a 90-day plan and turn the certificate into CV proof.",
     included: ['Roadmap', 'Guide'],
@@ -44,6 +46,7 @@ export const LESSONS = [
     short: '100 students certified',
     nav: '100 Students Certified',
     title: '2027: How I Got 100 Students Claude Certified',
+    accent: '100 Students Claude Certified', // last words of the title, shown in blue
     url: 'https://maven.com/p/d02b0d/2027-how-i-got-100-students-claude-certified',
     summary: "Most cohorts lose half their students. See the structure, weekly habit and feedback loop that got 100 students from one cohort Claude certified.",
     included: ['Pro Tips', 'Partner Support'],

@@ -20,7 +20,7 @@ export default async function Image() {
 
   return new ImageResponse(
     (
-      <div style={{ display: 'flex', width: '100%', height: '100%', background: '#04275e', color: '#fff' }}>
+      <div style={{ display: 'flex', width: '100%', height: '100%', background: 'linear-gradient(180deg, #001517 10%, #04275e 75%)', color: '#fff' }}>
         <div style={{ display: 'flex', flexDirection: 'column', width: 820, padding: '48px 0 48px 56px' }}>
           <img src={logo} width={144} height={64} alt="" />
           <div style={{ display: 'flex', fontSize: 62, marginTop: 30, letterSpacing: -2 }}>Claude Mastery 2027</div>
@@ -28,7 +28,7 @@ export default async function Image() {
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: 36 }}>
             {LINES.map(([day, text]) => (
               <div key={day} style={{ display: 'flex', alignItems: 'center', marginBottom: 20, fontSize: 27 }}>
-                <div style={{ display: 'flex', width: 104, color: '#ffab40', fontSize: 24 }}>{day}</div>
+                <div style={{ display: 'flex', width: 104, color: '#ff943d', fontSize: 24 }}>{day}</div>
                 <div style={{ display: 'flex' }}>{text}</div>
               </div>
             ))}
